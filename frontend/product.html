@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green World - Eco-Friendly Product Catalog</title>
+    <style>
+        /* Basic style and environmental theme */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f9f7; color: #2c5a4e; overflow-x: hidden; }
+        .container { width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn-eco { background-color: #2e7d32; color: white; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; font-size: 16px; transition: all 0.3s ease; }
+        .btn-eco:hover { background-color: #1b5e20; transform: translateY(-2px); }
+        section { padding: 40px 0; }
+        h2 { font-size: 28px; margin-bottom: 25px; color: #2e7d32; position: relative; }
+        h2::after { content: ""; display: block; width: 60px; height: 2px; background-color: #4caf50; margin: 10px 0; }
+        h3 { font-size: 20px; color: #1b5e20; margin: 20px 0 15px; }
+        .card { background-color: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; transition: transform 0.3s ease; }
+        .card:hover { transform: translateY(-5px); }
+        .grade-badge { position: absolute; top: 15px; right: 15px; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: 500; }
+        .grade-A { background-color: #e8f5e9; color: #2e7d32; }
+        .grade-B { background-color: #e3f2fd; color: #1976d2; }
+        .grade-C { background-color: #fff3e0; color: #f57c00; }
+        .grade-D { background-color: #fce4ec; color: #c2185b; }
+        .eco-metrics { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid #f0f0f0; margin-top: 15px; }
+        .metric-item { text-align: center; flex: 1; }
+        .metric-value { font-size: 20px; font-weight: bold; margin-bottom: 3px; }
+        .metric-label { font-size: 12px; color: #666; }
+        .qa-notes { font-size: 12px; color: #666; background-color: #f9fcf9; padding: 10px; border-radius: 8px; margin: 10px 0; }
+        .shipping-note { font-size: 12px; color: #d32f2f; font-weight: 500; margin-top: 5px; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        .category-section { margin-bottom: 60px; padding-bottom: 30px; border-bottom: 1px dashed #c8e6c9; }
+        .filter-sidebar { width: 280px; flex-shrink: 0; background-color: rgba(255,255,255,0.9); border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .main-content { display: flex; gap: 30px; margin-top: 30px; }
+        .sort-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background-color: rgba(255,255,255,0.9); padding: 15px 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .product-card { position: relative; padding: 20px; animation: float 6s ease-in-out infinite; }
+        
+        .cart-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(27, 94, 32, 0.85); 
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            z-index: 9999; 
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out; 
+            pointer-events: none;
+        }
+        .cart-notification.show {
+            opacity: 1;
+        }
+
+        /* ===== Favorite button style ===== */
+        .collect-btn {
+            transition: all 0.3s ease; 
+        }
+
+        /* ===== Shopping cart panel style ===== */
+        
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+        }
+        /* Shopping cart item quantity corner label */
+        .cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #d32f2f;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .cart-badge.show {
+            opacity: 1;
+        }
+        /* Shopping cart panel (hidden by default) */
+        .cart-panel {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 380px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            z-index: 9998;
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .cart-panel.show {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .cart-item-grade {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .cart-item-remove {
+            color: #d32f2f;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            align-self: flex-start;
+            transition: color 0.3s ease;
+        }
+        .cart-item-remove:hover {
+            color: #b71c1c;
+        }
+        
+        .cart-footer {
+            margin-top: 20px;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .cart-checkout-btn {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .cart-checkout-btn:hover {
+            background-color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+    <div id="bg-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; transition: background 3s ease;">
+        <div style="width: 100%; height: 100%; background-image: url('forest-bg.jpg'); background-size: cover; background-position: center; filter: brightness(0.8);"></div>
+    </div>
+
+    <!-- Navigation area -->
+    <nav style="position: sticky; top: 0; left: 0; width: 100%; padding: 20px 0; background-color: rgba(255,255,255,0.9); backdrop-filter: blur(8px); z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="comp7780_home.html" style="font-size: 24px; font-weight: bold; color: #2e7d32; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                    <span>🌱</span> Green World
+                </a>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <!-- Search box ID and search button -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="text" id="product-search" placeholder="Search eco-friendly products..." style="padding: 10px 15px; border: 1px solid #e0e0e0; border-radius: 20px; width: 300px; font-size: 14px;">
+                        <button id="search-btn" style="background-color: #2e7d32; color: white; border: none; padding: 10px 18px; border-radius: 20px; cursor: pointer; font-size: 14px;">Search</button>
+                    </div>
+                    
+                    <!-- ===== Shopping cart icon container ===== -->
+                    <div class="cart-icon-container" id="cartIconContainer">
+                        <span style="font-size: 20px; color: #2c5a4e;">🛒</span>
+                        
+                        <span class="cart-badge" id="cartBadge">0</span>
+                        
+                        <div class="cart-panel" id="cartPanel">
+                            <h3 style="font-size: 18px; margin-bottom: 20px; color: #2e7d32;">Your Shopping Cart</h3>
+                            <div class="cart-items" id="cartItemsList">
+                                <div class="cart-empty">No products in your cart yet.</div>
+                            </div>
+                            
+                            <div class="cart-footer">
+                                <div class="cart-total">
+                                    <span>Total:</span>
+                                    <span id="cartTotalPrice">HK$0</span>
+                                </div>
+                                <button class="cart-checkout-btn">Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#eco-basket" style="font-size: 20px; color: #2c5a4e;">🌍</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content area (category+product) -->
+    <div class="container main-content">
+        <!-- Category Navigation -->
+        <aside class="filter-sidebar">
+            <h2>Product Categories</h2>
+            <ul style="list-style: none; margin-bottom: 40px;">
+                <li style="margin-bottom: 15px;">
+                    <a href="#apparel" class="category-link" data-bg="forest-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">👕</span> Apparel & Accessories
+                    </a>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <a href="#home" class="category-link" data-bg="home-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">🏠</span> Home Goods & Furniture
+                    </a>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <a href="#books" class="category-link" data-bg="books-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">📚</span> Books, Stationery & Media
+                    </a>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <a href="#electronics" class="category-link" data-bg="electronics-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">🔌</span> Small Appliances & Electronics
+                    </a>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <a href="#toys" class="category-link" data-bg="toys-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">🧸</span> Toys & Baby Items
+                    </a>
+                </li>
+                <li>
+                    <a href="#sports" class="category-link" data-bg="sports-bg.jpg" style="text-decoration: none; color: #2c5a4e; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px; padding: 8px 0;">
+                        <span style="font-size: 20px;">🚴</span> Sports & Outdoor Gear
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Filter options -->
+            <div>
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: #2e7d32;">Filter Options</h3>
+                <!-- product status -->
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 16px; margin-bottom: 10px; font-weight: 500;">Condition Grade</p>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="grade-filter" value="A" style="accent-color: #2e7d32;"> Grade A (Like New: 40-60% of new price)
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="grade-filter" value="B" style="accent-color: #2e7d32;"> Grade B (Good: 25-40% of new price)
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="grade-filter" value="C" style="accent-color: #2e7d32;"> Grade C (Fair: 10-25% of new price)
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="grade-filter" value="D" style="accent-color: #2e7d32;"> Grade D (Parts/Repair: Low-Carbon price)
+                        </label>
+                    </div>
+                </div>
+                <!-- Eco-label -->
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 16px; margin-bottom: 10px; font-weight: 500;">Eco Labels</p>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="eco-filter" value="low-carbon" style="accent-color: #2e7d32;"> Low-Carbon
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="eco-filter" value="water-saving" style="accent-color: #2e7d32;"> Water-Saving
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="eco-filter" value="biodegradable" style="accent-color: #2e7d32;"> Biodegradable
+                        </label>
+                        <label style="font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" class="eco-filter" value="upcycled" style="accent-color: #2e7d32;"> Upcycled
+                        </label>
+                    </div>
+                </div>
+                <!-- price range -->
+                <div>
+                    <p style="font-size: 16px; margin-bottom: 10px; font-weight: 500;">Price Range (HK$)</p>
+                    <input type="range" id="price-range" min="0" max="1000" value="500" style="width: 100%; accent-color: #2e7d32; margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                        <span>0</span>
+                        <span id="current-price">500</span>
+                        <span>1000+</span>
+                    </div>
+                </div>
+                <button id="apply-filters" class="btn-eco" style="width: 100%; margin-top: 20px;">Apply Filters</button>
+            </div>
+        </aside>
+
+        <!-- Product area -->
+        <main style="flex: 1;">
+            <div class="sort-bar">
+                <div>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 5px;">Showing 1-18 of 216 Products</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div>
+                        <label for="sort" style="font-size: 14px; margin-right: 8px;">Sort by:</label>
+                        <select id="sort" style="padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 5px; background-color: white; color: #2c5a4e;">
+                            <option value="eco-impact">Environmental Impact Score</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newly Added</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button style="background-color: #2e7d32; color: white; border: none; width: 30px; height: 30px; border-radius: 5px; cursor: pointer;">📱</button>
+                        <button style="background-color: white; color: #2e7d32; border: 1px solid #2e7d32; width: 30px; height: 30px; border-radius: 5px; cursor: pointer;">🖼️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. Classification of clothing and accessories -->
+            <section id="apparel" class="category-section">
+                <h2>Apparel & Accessories</h2>
+                <div class="product-grid">
+                    <!-- Product 1: Shirt (Grade A) -->
+                    <div class="product-card card" data-grade="A" data-eco="low-carbon,organic" data-price="149" style="animation-delay: 0s;">
+                        <div class="grade-badge grade-A">Grade A (40-60% of new)</div>
+                        <img src="shirt.jpg" alt="Organic Cotton Shirt" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="shirt.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Low-Carbon</span>
+                            <span style="background-color: #e0f2f1; color: #00695c; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Organic</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Organic Cotton Button-Down Shirt</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★★</span>
+                            <span style="font-size: 12px; color: #666;">(42 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$149 (New: ~HK$300)</div>
+                        <div class="qa-notes">
+                            QA Checks: Cleanliness verified (no stains/odor); zippers/buttons intact; size label (M) confirmed; replaceable collar stays included.
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Fabric - 100% Organic Cotton; Care - Machine wash cold, line dry.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">1,500L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">2.3kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">85%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Shoes (Grade B) -->
+                    <div class="product-card card" data-grade="B" data-eco="recycled,durable" data-price="99" style="animation-delay: 1s;">
+                        <div class="grade-badge grade-B">Grade B (25-40% of new)</div>
+                        <img src="shoes.jpg" alt="Canvas Sneakers" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="shoes.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e3f2fd; color: #1976d2; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Recycled</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Durable</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Recycled Canvas Low-Top Sneakers</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★☆</span>
+                            <span style="font-size: 12px; color: #666;">(29 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$99 (New: ~HK$300)</div>
+                        <div class="qa-notes">
+                            QA Checks: Cleanliness verified (minor sole dirt, no odor); laces/sole intact; size label (US 9) confirmed; minor scuff on toe (pictured).
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Fabric - 80% Recycled Canvas; Care - Spot clean only, air dry.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">2,200L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">3.1kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">78%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: Backpack (Grade C) -->
+                    <div class="product-card card" data-grade="C" data-eco="used,upcycled" data-price="49" style="animation-delay: 2s;">
+                        <div class="grade-badge grade-C">Grade C (10-25% of new)</div>
+                        <img src="bag.jpg" alt="Canvas Backpack" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="bag.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #fff3e0; color: #f57c00; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Used</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Upcycled</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Vintage Canvas Travel Backpack</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★☆☆</span>
+                            <span style="font-size: 12px; color: #666;">(17 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$49 (New: ~HK$300)</div>
+                        <div class="qa-notes">
+                            QA Checks: Cleanliness verified (minor interior stain, no odor); zippers intact (slow on main compartment); no size label; strap padding worn (pictured).
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Fabric - 100% Canvas; Care - Spot clean with mild detergent, air dry.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">1,800L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">2.7kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">72%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Classification of household and small furniture -->
+            <section id="home" class="category-section">
+                <h2>Home Goods & Small Furniture</h2>
+                <div class="product-grid">
+                    <!-- Product 1: Side Table (Grade A) -->
+                    <div class="product-card card" data-grade="A" data-eco="upcycled,solid-wood" data-price="289" style="animation-delay: 0s;">
+                        <div class="grade-badge grade-A">Grade A (40-60% of new)</div>
+                        <img src="side-table.jpg" alt="Wooden Side Table" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="side-table.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Upcycled</span>
+                            <span style="background-color: #e0f2f1; color: #00695c; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Solid Wood</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Upcycled Oak Side Table</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★★</span>
+                            <span style="font-size: 12px; color: #666;">(35 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$289 (New: ~HK$600)</div>
+                        <div class="qa-notes">
+                            QA Checks: Structural integrity verified (no wobble); no chips/cracks; cleaned & sanitized; no moving parts to test.
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 5px;">
+                            Details: Dimensions - 40x40x50cm; Weight - 8kg; Material - Reclaimed Oak.
+                        </div>
+                        <div class="shipping-note">
+                            Shipping: HK$50 delivery fee (or free in-store pickup).
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px; margin-top: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">4,200L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">18.5kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">72%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Chair (Grade B) -->
+                    <div class="product-card card" data-grade="B" data-eco="reclaimed,durable" data-price="459" style="animation-delay: 1s;">
+                        <div class="grade-badge grade-B">Grade B (25-40% of new)</div>
+                        <img src="chair.jpg" alt="Wooden Dining Chair" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="chair.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e3f2fd; color: #1976d2; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Reclaimed</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Durable</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Solid Wood Dining Chair (Set of 2)</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★☆</span>
+                            <span style="font-size: 12px; color: #666;">(28 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$459 (New: ~HK$1,500)</div>
+                        <div class="qa-notes">
+                            QA Checks: Structural integrity verified (minor wobble on 1 chair, fixed); minor chip on leg (pictured); cleaned & sanitized; no moving parts.
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 5px;">
+                            Details: Dimensions - 45x45x80cm (each); Weight - 12kg/set; Material - Reclaimed Teak.
+                        </div>
+                        <div class="shipping-note">
+                            Shipping: HK$120 delivery fee (or free in-store pickup).
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px; margin-top: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">6,800L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">29.3kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">68%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: Cushion (Grade C) -->
+                    <div class="product-card card" data-grade="C" data-eco="used,organic" data-price="39" style="animation-delay: 2s;">
+                        <div class="grade-badge grade-C">Grade C (10-25% of new)</div>
+                        <img src="cushion.jpg" alt="Linen Cushion Set" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="cushion.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #fff3e0; color: #f57c00; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Used</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Organic</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Organic Linen Cushion Set (4 pcs)</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★☆☆</span>
+                            <span style="font-size: 12px; color: #666;">(14 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$39 (New: ~HK$200)</div>
+                        <div class="qa-notes">
+                            QA Checks: Cleaned & sanitized (minor fade on fabric, no stains/odor); no chips/cracks; zipper on cushion covers intact (slow on 1 cover).
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 5px;">
+                            Details: Dimensions - 40x40cm (each); Weight - 1.2kg/set; Material - 100% Organic Linen.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px; margin-top: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">850L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">1.9kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">62%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Classification of books, stationery, and media -->
+            <section id="books" class="category-section">
+                <h2>Books, Stationery & Media</h2>
+                <div class="product-grid">
+                    <!-- Product 1: Books (Grade A) -->
+                    <div class="product-card card" data-grade="A" data-eco="collectible,vintage" data-price="79" style="animation-delay: 0s;">
+                        <div class="grade-badge grade-A">Grade A (40-60% of new)</div>
+                        <img src="book.jpg" alt="Vintage Novel" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="book.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Collectible</span>
+                            <span style="background-color: #e0f2f1; color: #00695c; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Vintage</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Pride and Prejudice (1985 Hardcover Edition)</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★★</span>
+                            <span style="font-size: 12px; color: #666;">(22 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$79 (New: ~HK$150)</div>
+                        <div class="qa-notes">
+                            QA Checks: No missing pages; no mold/water damage; cover cleaned & restored; 1985 2nd printing confirmed.
+                        </div>
+                        <div style="font-size: 12px; color: #d32f2f; font-weight: 500; margin-bottom: 15px;">
+                            Note: Collectible item - recommended for professional appraisal for high-value resale.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">350L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">0.8kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">55%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Notebook (Grade B) -->
+                    <div class="product-card card" data-grade="B" data-eco="recycled,eco-friendly" data-price="29" style="animation-delay: 1s;">
+                        <div class="grade-badge grade-B">Grade B (25-40% of new)</div>
+                        <img src="notebook.jpg" alt="Recycled Paper Notebook" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="notebook.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e3f2fd; color: #1976d2; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Recycled</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Eco-Friendly</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Recycled Paper Hardcover Notebook (Set of 2)</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★☆</span>
+                            <span style="font-size: 12px; color: #666;">(18 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$29 (New: ~HK$100)</div>
+                        <div class="qa-notes">
+                            QA Checks: No missing pages; no mold/water damage; cover cleaned; blank pages (minor smudge on 1 page, pictured).
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Pages - 160 each; Material - 100% Recycled Paper; Binding - Hardcover.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">280L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">0.6kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">48%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: CD (Grade C) -->
+                    <div class="product-card card" data-grade="C" data-eco="used,tested" data-price="39" style="animation-delay: 2s;">
+                        <div class="grade-badge grade-C">Grade C (10-25% of new)</div>
+                        <img src="disc.jpg" alt="Vintage Music CD Set" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="disc.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #fff3e0; color: #f57c00; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Used</span>
+                            <span style="background-color: #e0f7fa; color: #00838f; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Tested</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">Vintage Classical Music CD Set (10 discs)</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px; ">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★☆☆</span>
+                            <span style="font-size: 12px; color: #666;">(11 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px; ">HK$39 (New: ~HK$200)</div>
+                        <div class="qa-notes">
+                            QA Checks: Disc readability verified (1 disc skips slightly at track 5); covers cleaned (minor wear); no mold/water damage.
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Genre - Classical; Artist - Various Composers; Case - Minor crack on outer box.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">420L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">1.1kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">52%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Small household appliances and electronics category -->
+            <section id="electronics" class="category-section">
+                <h2>Small Appliances & Electronics</h2>
+                <div class="product-grid">
+                    <!-- Product 1: Table Lamp (Grade A) -->
+                    <div class="product-card card" data-grade="A" data-eco="energy-saving,tested" data-price="89" style="animation-delay: 0s;">
+                        <div class="grade-badge grade-A">Grade A (40-60% of new)</div>
+                        <img src="lamp.jpg" alt="LED Desk Lamp" style="width: 100%; height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;" data-img="lamp.jpg">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Energy-Saving</span>
+                            <span style="background-color: #e0f7fa; color: #00838f; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Tested</span>
+                        </div>
+                        <h3 class="product-name" style="font-size: 18px; margin-bottom: 8px; height: 50px; overflow: hidden;">LED Dimmable Desk Lamp</h3>
+                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+                            <span style="color: #ffb74d; font-size: 14px;">★★★★★</span>
+                            <span style="font-size: 12px; color: #666;">(31 reviews)</span>
+                        </div>
+                        <div class="product-price" style="font-size: 22px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">HK$89 (New: ~HK$180)</div>
+                        <div class="qa-notes">
+                            QA Checks: Electrical safety verified; power-on test passed (all functions work); cord/plug intact; LED bulbs functional. Tested by: Emma G. | Date: 2026-02-01.
+                        </div>
+                        <div style="font-size: 12px; color: #1b5e20; margin-bottom: 15px;">
+                            Details: Power - USB-C; Features - 3 brightness levels, eye protection mode.
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <button class="btn-eco add-to-cart" style="flex: 1; padding: 10px; font-size: 14px;">Add to Cart</button>
+                            <button class="collect-btn" data-is-collected="false" style="width: 40px; height: 40px; border-radius: 50%; background-color: #f0f7f4; color: #2e7d32; border: none; cursor: pointer; font-size: 16px;">♡</button>
+                        </div>
+                        <div class="eco-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #0277bd;">650L</div>
+                                <div class="metric-label">Water Saved</div>
+                            </div>
+                            <div class="metric-item" style="border-left: 1px solid #f0f0f0; border-right: 1px solid #f0f0f0; padding: 0 10px;">
+                                <div class="metric-value" style="color: #43a047;">2.1kg</div>
+                                <div class="metric-label">CO₂ Reduced</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value" style="color: #ffb74d;">78%</div>
+                                <div class="metric-label">Energy Saved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- footer -->
+    <footer style="background-color: #1b5e20; color: white; padding: 40px 0 20px; margin-top: 60px;">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="font-size: 14px; color: #a5d6a7; margin-bottom: 10px;">© 2026 Green World - Circular Economy E-Commerce</p>
+                <p style="font-size: 12px; color: #7cb342;">All products meet our strict quality and environmental standards.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+
+
+                const bgImage = this.getAttribute('data-bg');
+                document.querySelector('#bg-container div').style.backgroundImage = `url(${bgImage})`;
+            });
+        });
+
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animationPlayState = 'paused';
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.animationPlayState = 'running';
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+//Product search function
+
+        const searchInput = document.getElementById('product-search');
+        const searchBtn = document.getElementById('search-btn');
+
+
+        function searchProducts() {
+
+            const searchKeyword = searchInput.value.trim().toLowerCase();
+            
+
+            allProducts.forEach(product => {
+                const productName = product.querySelector('.product-name').innerText.toLowerCase();
+                
+
+                if (searchKeyword === '' || productName.includes(searchKeyword)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            applyFilters();
+            sortProducts();
+        }
+
+
+
+        searchBtn.addEventListener('click', searchProducts);
+
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+//Filter Options
+
+        const applyFilterBtn = document.getElementById('apply-filters');
+        const gradeCheckboxes = document.querySelectorAll('.grade-filter');
+        const ecoCheckboxes = document.querySelectorAll('.eco-filter');
+        const priceRange = document.getElementById('price-range');
+        const currentPriceDisplay = document.getElementById('current-price');
+        const allProducts = Array.from(document.querySelectorAll('.product-card'));
+
+        priceRange.addEventListener('input', function() {
+            currentPriceDisplay.textContent = this.value;
+        });
+
+
+        function applyFilters() {
+            const selectedGrades = [];
+            gradeCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedGrades.push(checkbox.value);
+                }
+            });
+
+
+            const selectedEcoTags = [];
+            ecoCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedEcoTags.push(checkbox.value);
+                }
+            });
+
+
+            const maxPrice = parseInt(priceRange.value);
+
+  
+            allProducts.forEach(product => {
+
+                const productGrade = product.getAttribute('data-grade');
+                const productEcoTags = product.getAttribute('data-eco').split(',');
+                const productPrice = parseInt(product.getAttribute('data-price'));
+
+
+                const gradePass = selectedGrades.length === 0 || selectedGrades.includes(productGrade);
+
+
+                const ecoPass = selectedEcoTags.length === 0 
+                    ? true 
+                    : selectedEcoTags.some(tag => productEcoTags.includes(tag));
+
+
+                const pricePass = productPrice <= maxPrice;
+
+
+                if (gradePass && ecoPass && pricePass) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+
+        applyFilterBtn.addEventListener('click', applyFilters);
+
+//sorting function
+        const sortSelect = document.getElementById('sort');
+
+        function sortProducts() {
+
+            const sortValue = sortSelect.value;
+            const productCards = Array.from(document.querySelectorAll('.product-card'));
+
+
+            let sortedProducts = [];
+            switch (sortValue) {
+                case 'price-low':
+
+                    sortedProducts = productCards.sort((a, b) => {
+                        const priceA = parseInt(a.getAttribute('data-price'));
+                        const priceB = parseInt(b.getAttribute('data-price'));
+                        return priceA - priceB;
+                    });
+                    break;
+                case 'price-high':
+
+                    sortedProducts = productCards.sort((a, b) => {
+                        const priceA = parseInt(a.getAttribute('data-price'));
+                        const priceB = parseInt(b.getAttribute('data-price'));
+                        return priceB - priceA;
+                    });
+                    break;
+                case 'newest':
+
+                    sortedProducts = productCards.sort((a, b) => {
+                        const gradeMap = { 'A': 4, 'B': 3, 'C': 2, 'D': 1 };
+                        const gradeA = gradeMap[a.getAttribute('data-grade')];
+                        const gradeB = gradeMap[b.getAttribute('data-grade')];
+                        return gradeB - gradeA;
+                    });
+                    break;
+                case 'popular':
+
+                    sortedProducts = productCards.sort((a, b) => {
+                        const ratingA = a.querySelector('.qa-notes').previousElementSibling.querySelector('span').innerText.split('★').length - 1;
+                        const ratingB = b.querySelector('.qa-notes').previousElementSibling.querySelector('span').innerText.split('★').length - 1;
+                        return ratingB - ratingA;
+                    });
+                    break;
+                case 'eco-impact':
+                default:
+
+                    sortedProducts = productCards.sort((a, b) => {
+                        const ecoA = parseFloat(a.querySelector('.metric-value:nth-child(2)').innerText);
+                        const ecoB = parseFloat(b.querySelector('.metric-value:nth-child(2)').innerText);
+                        return ecoB - ecoA;
+                    });
+                    break;
+            }
+
+
+            const productGrids = document.querySelectorAll('.product-grid');
+            productGrids.forEach(grid => {
+
+                const gridProducts = Array.from(grid.querySelectorAll('.product-card'));
+                gridProducts.forEach(prod => grid.removeChild(prod));
+
+                sortedProducts.forEach(prod => {
+                    if (prod.parentNode === grid || gridProducts.includes(prod)) {
+                        grid.appendChild(prod);
+                    }
+                });
+            });
+        }
+
+
+        sortSelect.addEventListener('change', function() {
+
+            applyFilters();
+            sortProducts();
+        });
+
+
+        window.onload = function() {
+            applyFilters();
+            sortProducts();
+        };
+
+// Shopping pop-up prompt
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                showCartNotification();
+                
+                addProductToCart(this.closest('.product-card'));
+            });
+        });
+
+
+        function showCartNotification() {
+
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.textContent = '✅ Product added to cart successfully!';
+
+
+            document.body.appendChild(notification);
+
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000); 
+        }
+
+//Collection status switching
+
+        const collectButtons = document.querySelectorAll('.collect-btn');
+
+
+        collectButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+
+                const isCollected = this.getAttribute('data-is-collected') === 'true';
+
+
+                if (isCollected) {
+
+                    this.setAttribute('data-is-collected', 'false');
+                    this.innerText = '♡'; 
+                    this.style.backgroundColor = '#f0f7f4'; 
+                    this.style.color = '#2e7d32'; 
+                } else {
+
+                    this.setAttribute('data-is-collected', 'true');
+                    this.innerText = '❤️'; 
+                    this.style.backgroundColor = '#fce4ec'; 
+                    this.style.color = '#c2185b'; 
+                }
+            });
+        });
+
+//Shopping cart function
+        let cartData = {
+            items: [],
+            totalPrice: 0
+        };
+
+
+        const cartIconContainer = document.getElementById('cartIconContainer');
+        const cartPanel = document.getElementById('cartPanel');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartTotalPrice = document.getElementById('cartTotalPrice');
+
+
+        cartIconContainer.addEventListener('click', function(e) {
+
+            e.stopPropagation();
+            cartPanel.classList.toggle('show');
+        });
+
+
+        document.addEventListener('click', function() {
+            cartPanel.classList.remove('show');
+        });
+
+
+        cartPanel.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+
+        function addProductToCart(productCard) {
+
+            const productId = Date.now() + Math.floor(Math.random() * 1000); 
+            const productName = productCard.querySelector('.product-name').innerText;
+            const productGrade = productCard.getAttribute('data-grade');
+            const productPrice = parseInt(productCard.getAttribute('data-price'));
+            const productImg = productCard.querySelector('img').getAttribute('data-img');
+            const productImgAlt = productCard.querySelector('img').getAttribute('alt');
+
+
+            const productObj = {
+                id: productId,
+                name: productName,
+                grade: productGrade,
+                price: productPrice,
+                img: productImg,
+                imgAlt: productImgAlt
+            };
+
+
+            cartData.items.push(productObj);
+
+            cartData.totalPrice += productPrice;
+
+
+            renderCart();
+        }
+
+
+        function renderCart() {
+
+            if (cartData.items.length > 0) {
+                cartBadge.innerText = cartData.items.length;
+                cartBadge.classList.add('show');
+            } else {
+                cartBadge.classList.remove('show');
+            }
+
+            if (cartData.items.length === 0) {
+                cartItemsList.innerHTML = '<div class="cart-empty">No products in your cart yet.</div>';
+            } else {
+                let cartItemsHtml = '';
+                cartData.items.forEach(item => {
+                    cartItemsHtml += `
+                        <div class="cart-item" data-item-id="${item.id}">
+                            <img src="${item.img}" alt="${item.imgAlt}" class="cart-item-img">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-grade">Grade ${item.grade}</div>
+                                <div class="cart-item-price">HK$${item.price}</div>
+                            </div>
+                            <button class="cart-item-remove" data-item-id="${item.id}">Remove</button>
+                        </div>
+                    `;
+                });
+                cartItemsList.innerHTML = cartItemsHtml;
+
+                bindRemoveItemEvents();
+            }
+
+            cartTotalPrice.innerText = `HK$${cartData.totalPrice}`;
+        }
+
+        function bindRemoveItemEvents() {
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-item-id'));
+                    removeProductFromCart(itemId);
+                });
+            });
+        }
+
+        function removeProductFromCart(itemId) {
+            const itemIndex = cartData.items.findIndex(item => item.id === itemId);
+            if (itemIndex === -1) return;
+
+            const itemPrice = cartData.items[itemIndex].price;
+
+            cartData.items.splice(itemIndex, 1);
+            cartData.totalPrice -= itemPrice;
+            renderCart();
+        }
+    </script>
+</body>
+</html>

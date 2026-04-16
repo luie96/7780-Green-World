@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green World - Eco-Friendly E-commerce</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f9f7; color: #2c5a4e; }
+        .container { width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn-eco { background-color: #2e7d32; color: white; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; font-size: 16px; transition: all 0.3s ease; }
+        .btn-eco:hover { background-color: #1b5e20; transform: translateY(-2px); }
+        section { padding: 80px 0; }
+        h2 { font-size: 32px; margin-bottom: 40px; text-align: center; position: relative; }
+        h2::after { content: ""; display: block; width: 80px; height: 3px; background-color: #4caf50; margin: 15px auto; }
+        
+        .parallax-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .layer1 { z-index: 1; }
+        .layer2 { z-index: 2; opacity: 0.7; }
+        .layer3 { z-index: 3; opacity: 0.5; }
+
+        .about-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+        }
+        .about-modal {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .modal-close-btn:hover {
+            color: #1b5e20;
+        }
+        .modal-title {
+            font-size: 28px;
+            color: #2e7d32;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .modal-content h4 {
+            font-size: 20px;
+            color: #2c5a4e;
+            margin: 20px 0 12px;
+        }
+        .modal-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .modal-content ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        .modal-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation area -->
+    <nav id="navbar" style="position: fixed; top: 0; left: 0; width: 100%; padding: 20px 0; background-color: rgba(255,255,255,0.8); backdrop-filter: blur(8px); z-index: 1000; transition: background-color 0.3s ease;">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                
+                <div id="logo" style="font-size: 24px; font-weight: bold; color: #2e7d32; display: flex; align-items: center;">
+                    <span style="margin-right: 8px;">🌱</span> Green World
+                </div>
+                <!-- menu -->
+                <ul style="display: flex; list-style: none; gap: 30px;">
+                    <li><a href="#about" id="about-btn" style="text-decoration: none; color: #2c5a4e; font-weight: 500; display: flex; align-items: center; gap: 5px; cursor: pointer;">🏡 About</a></li>
+                    <li><a href="#products" style="text-decoration: none; color: #2c5a4e; font-weight: 500; display: flex; align-items: center; gap: 5px;">🛍️ Products</a></li>
+                    <li><a href="#donate" style="text-decoration: none; color: #2c5a4e; font-weight: 500; display: flex; align-items: center; gap: 5px;">🎁 Donate</a></li>
+                    <li><a href="#team" style="text-decoration: none; color: #2c5a4e; font-weight: 500; display: flex; align-items: center; gap: 5px;">👥 Team</a></li>
+                    <li><a href="#faq" style="text-decoration: none; color: #2c5a4e; font-weight: 500; display: flex; align-items: center; gap: 5px;">❓ FAQs</a></li>
+                </ul>
+                
+                <a href="#carbon-calculator" class="btn-eco" style="padding: 8px 16px; font-size: 14px;">🌍 Carbon Calculator</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 新增：About弹窗结构 -->
+    <div class="about-modal-overlay" id="aboutModalOverlay">
+        <div class="about-modal">
+            <button class="modal-close-btn" id="modalCloseBtn">×</button>
+            <h3 class="modal-title">About Green World</h3>
+            <div class="modal-content">
+                <h4>Company Background</h4>
+                <p>Green World company is a new re-cycling concept organization based in Hong Kong which established on Jan 1, 2026. Green World operates a donated-goods, discount resale model: products were donated by the public and sold to the public with discounted price.</p>
+                <ul>
+                    <li>Current model: public donations → inspection/cleaning/repair → in-store discounted sales</li>
+                    <li>Current limitation: store-only sales limit reach, transparency of inventory, and convenient ordering</li>
+                </ul>
+                <h4>Strategic Goals</h4>
+                <p>Green World inspects and sells them in physical stores. The organization wants to launch an E-shop/website to display company and product information and enable online sales (options: delivery and/or in-store pickup). The goal is to expand reach, speed inventory turnover, improve donor & buyer experience, and scale the circular-economy mission.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="hero" style="height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-top: 80px;">
+        <div class="parallax-layer layer1" style="background-image: url('https://images.unsplash.com/photo-1501504905252-53761719463b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="parallax-layer layer2" style="background-image: url('https://images.unsplash.com/photo-1533134486753-c833f0ed4866?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="parallax-layer layer3" style="background-image: url('https://images.unsplash.com/photo-1544256718-3bcf237f3974?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="parallax-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); z-index: 4;"></div>
+        <div style="text-align: center; color: white; z-index: 5;">
+            <h1 id="typewriter" style="font-size: 48px; margin-bottom: 20px; letter-spacing: 2px;">Every Item Has a Second Life</h1>
+            <p style="font-size: 20px; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">Join our circular economy mission—shop pre-loved, donate unused, and make a positive environmental impact.</p>
+            <a href="#join" class="btn-eco">Join the Eco Movement</a>
+            <div style="position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite;">
+                <span style="font-size: 30px;">⬇️</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Environmental Data Visualization Area -->
+    <section id="eco-data" style="background-color: white;">
+        <div class="container">
+            <h2>Our Environmental Impact</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;">
+                
+                <div style="text-align: center; padding: 30px; background-color: #f0f7f4; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 48px; font-weight: bold; color: #2e7d32; margin-bottom: 10px;" class="counter">12,589</div>
+                    <div style="font-size: 18px; margin-bottom: 5px;">Items Recycled</div>
+                    <div style="font-size: 14px; color: #666;">Since Jan 2026</div>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background-color: #f0f7f4; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 48px; font-weight: bold; color: #0277bd; margin-bottom: 10px;" class="counter">452,310</div>
+                    <div style="font-size: 18px; margin-bottom: 5px;">Liters Saved</div>
+                    <div style="font-size: 14px; color: #666;">vs. New Production</div>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background-color: #f0f7f4; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 48px; font-weight: bold; color: #43a047; margin-bottom: 10px;" class="counter">89.7</div>
+                    <div style="font-size: 18px; margin-bottom: 5px;">Tons of CO₂ Reduced</div>
+                    <div style="font-size: 14px; color: #666;">Lower Carbon Footprint</div>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background-color: #f0f7f4; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 48px; font-weight: bold; color: #ffb74d; margin-bottom: 10px;" class="counter">238,450</div>
+                    <div style="font-size: 18px; margin-bottom: 5px;">kWh Saved</div>
+                    <div style="font-size: 14px; color: #666;">Energy Conservation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  Masonry -->
+    <section id="products" style="background-color: #f9fcf9;">
+        <div class="container">
+            <h2>Our Eco-Friendly Products</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+                <!-- item1 -->
+                <div class="product-card" style="background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative;">
+                    <img src="shirt.jpg" alt="Organic Cotton Shirt" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s ease;">
+                    <div style="padding: 20px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Low-Carbon</span>
+                            <span style="background-color: #e0f2f1; color: #00695c; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Organic</span>
+                        </div>
+                        <h3 style="font-size: 20px; margin-bottom: 8px;">Organic Cotton Shirt (Grade A)</h3>
+                        <div style="font-size: 24px; font-weight: bold; color: #2e7d32; margin-bottom: 15px;">HK$129</div>
+                        <a href="product.html" class="btn-eco" style="width: 100%; display: inline-block; text-align: center;">View Details</a>
+                    </div>
+                    
+                    <div class="eco-story" style="position: absolute; bottom: 0; left: 0; width: 100%; background-color: rgba(46, 125, 50, 0.95); color: white; padding: 20px; border-radius: 12px 12px 0 0; transform: translateY(100%); transition: transform 0.3s ease;">
+                        <h4 style="font-size: 18px; margin-bottom: 10px;">Eco Story</h4>
+                        <p style="font-size: 14px; line-height: 1.5;">Donated by a fashion lover, this shirt was cleaned and sanitized without harsh chemicals. By choosing it, you save 1,500 liters of water used in new cotton production.</p>
+                        <button style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 18px; cursor: pointer;">×</button>
+                    </div>
+                </div>
+                <!-- item2 -->
+                <div class="product-card" style="background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative;">
+                    <img src="side-table.jpg" alt="Wooden Side Table" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s ease;">
+                    <div style="padding: 20px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #f3e5f5; color: #6a1b9a; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Upcycled</span>
+                            <span style="background-color: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Durable</span>
+                        </div>
+                        <h3 style="font-size: 20px; margin-bottom: 8px;">Wooden Side Table (Grade B)</h3>
+                        <div style="font-size: 24px; font-weight: bold; color: #2e7d32; margin-bottom: 15px;">HK$289</div>
+                        <a href="product.html" class="btn-eco" style="width: 100%; display: inline-block; text-align: center;">View Details</a>
+                    </div>
+                    <div class="eco-story" style="position: absolute; bottom: 0; left: 0; width: 100%; background-color: rgba(46, 125, 50, 0.95); color: white; padding: 20px; border-radius: 12px 12px 0 0; transform: translateY(100%); transition: transform 0.3s ease;">
+                        <h4 style="font-size: 18px; margin-bottom: 10px;">Eco Story</h4>
+                        <p style="font-size: 14px; line-height: 1.5;">Repurposed from reclaimed wood, this table avoids deforestation. It was repaired with non-toxic glue and finished with natural beeswax, reducing 8kg of CO₂ emissions.</p>
+                        <button style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 18px; cursor: pointer;">×</button>
+                    </div>
+                </div>
+                <!-- item3 -->
+                <div class="product-card" style="background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative;">
+                    <img src="lamp.jpg" alt="Vintage Table Lamp" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s ease;">
+                    <div style="padding: 20px;">
+                        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                            <span style="background-color: #fff3e0; color: #e65100; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Vintage</span>
+                            <span style="background-color: #e0f7fa; color: #00838f; padding: 3px 8px; border-radius: 12px; font-size: 12px;">Energy-Saving</span>
+                        </div>
+                        <h3 style="font-size: 20px; margin-bottom: 8px;">Vintage Table Lamp (Grade C)</h3>
+                        <div style="font-size: 24px; font-weight: bold; color: #2e7d32; margin-bottom: 15px;">HK$99</div>
+                        <a href="product.html" class="btn-eco" style="width: 100%; display: inline-block; text-align: center;">View Details</a>
+                    </div>
+                    <div class="eco-story" style="position: absolute; bottom: 0; left: 0; width: 100%; background-color: rgba(46, 125, 50, 0.95); color: white; padding: 20px; border-radius: 12px 12px 0 0; transform: translateY(100%); transition: transform 0.3s ease;">
+                        <h4 style="font-size: 18px; margin-bottom: 10px;">Eco Story</h4>
+                        <p style="font-size: 14px; line-height: 1.5;">This 1990s lamp was rewired for safety and fitted with an LED bulb. It saves 80% energy compared to new lamps and keeps electronic waste out of landfills.</p>
+                        <button style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 18px; cursor: pointer;">×</button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="product.html" class="btn-eco">Browse All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- team -->
+    <section id="team" style="background-color: white;">
+        <div class="container">
+            <h2>Our Eco Team</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px;">
+                <!-- 成员1：Zhou Lu (Analyst) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #e8f5e9; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">📊</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Zhou Lu</h3>
+                    <p style="font-size: 16px; color: #4caf50; margin-bottom: 10px;">Analyst</p>
+                    <p style="font-size: 14px; color: #666;">"Data Drives Sustainable Decisions"</p>
+                    
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25428047</p>
+                        <p style="margin-bottom: 8px;">Position: Analyst</p>
+                        <p>Eco Pledge: I use data to identify waste reduction opportunities and optimize our circular economy workflows for maximum impact.</p>
+                    </div>
+                </div>
+                <!-- 成员2：Qian JiaHe (Analyst) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #e8f5e9; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">📈</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Qian JiaHe</h3>
+                    <p style="font-size: 16px; color: #4caf50; margin-bottom: 10px;">Analyst</p>
+                    <p style="font-size: 14px; color: #666;">"Turn Metrics into Green Actions"</p>
+                    
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25469835</p>
+                        <p style="margin-bottom: 8px;">Position: Analyst</p>
+                        <p>Eco Pledge: I commit to analyzing resource usage data to cut unnecessary waste and help our platform become more environmentally efficient.</p>
+                    </div>
+                </div>
+                <!-- 成员3：Zhang Jingnan (Project Manager) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #e0f7fa; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">📋</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Zhang Jingnan</h3>
+                    <p style="font-size: 16px; color: #0277bd; margin-bottom: 10px;">Project Manager</p>
+                    <p style="font-size: 14px; color: #666;">"Lead Projects, Protect the Planet"</p>
+                    
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25454625</p>
+                        <p style="margin-bottom: 8px;">Position: Project Manager</p>
+                        <p>Eco Pledge: I ensure all project workflows are carbon-neutral and prioritize sustainable suppliers for every initiative we launch.</p>
+                    </div>
+                </div>
+                <!-- 成员4：Ren yuexin (Developer) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #f3e5f5; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">💻</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Ren yuexin</h3>
+                    <p style="font-size: 16px; color: #6a1b9a; margin-bottom: 10px;">Developer</p>
+                    <p style="font-size: 14px; color: #666;">"Build Scalable, Sustainable Systems"</p>
+
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25420925</p>
+                        <p style="margin-bottom: 8px;">Position: Frontend Developer</p>
+                        <p>Eco Pledge: I optimize website performance to reduce energy consumption for users and host our platforms on renewable energy servers.</p>
+                    </div>
+                </div>
+                <!-- 成员5：Apom Matthew Bachangdibe (Developer) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #f3e5f5 ; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">🔧</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Apom Matthew Bachangdibe</h3>
+                    <p style="font-size: 16px; color: #6a1b9a; margin-bottom: 10px;">Developer</p>
+                    <p style="font-size: 14px; color: #666;">"Code for a Greener Digital World"</p>
+
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25432540</p>
+                        <p style="margin-bottom: 8px;">Position: Developer</p>
+                        <p>Eco Pledge: I ensure our platform has no bugs that waste user energy, and verify all eco-claims for our products are accurate and credible.</p>
+                    </div>
+                </div>
+                <!-- 成员6：Ibeh Eberechukwu promise (Tester) -->
+                <div style="text-align: center;">
+                    <div class="team-avatar" style="width: 180px; height: 180px; border-radius: 50%; background-color: #fff3e0; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; transition: transform 0.5s ease;">✅</div>
+                    <h3 style="font-size: 20px; margin-bottom: 5px;">Ibeh Eberechukwu Promise</h3>
+                    <p style="font-size: 16px; color: #e65100; margin-bottom: 10px;">Tester</p>
+                    <p style="font-size: 14px; color: #666;">"Test for Quality, Test for Sustainability"</p>
+
+                    <div class="team-details" style="margin-top: 20px; padding: 20px; background-color: #f9fcf9; border-radius: 10px; display: none;">
+                        <p style="margin-bottom: 8px;">Student ID: 25438786</p>
+                        <p style="margin-bottom: 8px;">Position: Tester</p>
+                        <p>Eco Pledge: I design efficient database systems to reduce server energy use and implement features that encourage users to adopt circular economy habits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="join" style="background-color: #2e7d32; color: white;">
+        <div class="container">
+            <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+                <h2 style="color: white; margin-bottom: 20px;">Join the Circular Economy Movement</h2>
+                <p style="font-size: 18px; margin-bottom: 30px; line-height: 1.6;">Donate your unused items, shop sustainably, and together we can reduce waste, save resources, and protect our planet for future generations.</p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="#donate" class="btn-eco" style="background-color: white; color: #2e7d32; font-weight: bold;">Donate Now</a>
+                    <a href="product.html" class="btn-eco" style="background-color: transparent; border: 2px solid white; color: white;">Shop Sustainable</a>
+                </div>
+
+                <div style="margin-top: 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                    <div style="text-align: center; flex: 1; min-width: 120px;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🎁</div>
+                        <p>Donate</p>
+                    </div>
+                    <span style="font-size: 24px; color: #a5d6a7;">→</span>
+                    <div style="text-align: center; flex: 1; min-width: 120px;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🔍</div>
+                        <p>Inspect/Repair</p>
+                    </div>
+                    <span style="font-size: 24px; color: #a5d6a7;">→</span>
+                    <div style="text-align: center; flex: 1; min-width: 120px;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">📤</div>
+                        <p>List Online</p>
+                    </div>
+                    <span style="font-size: 24px; color: #a5d6a7;">→</span>
+                    <div style="text-align: center; flex: 1; min-width: 120px;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">♻️</div>
+                        <p>Reuse</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px;">
+                    <p style="margin-bottom: 20px;">Share Our Mission</p>
+                    <div style="display: flex; justify-content: center; gap: 15px;">
+                        <a href="#" style="font-size: 24px; color: white; transition: color 0.3s ease;">📱</a>
+                        <a href="#" style="font-size: 24px; color: white; transition: color 0.3s ease;">📘</a>
+                        <a href="#" style="font-size: 24px; color: white; transition: color 0.3s ease;">🐦</a>
+                        <a href="#" style="font-size: 24px; color: white; transition: color 0.3s ease;">📸</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer style="background-color: #1b5e20; color: white; padding: 60px 0 20px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="font-size: 22px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">🌱 Green World</h3>
+                    <p style="line-height: 1.6; margin-bottom: 20px;">A Hong Kong-based circular economy organization founded in 2026, dedicated to reducing waste through donation and resale of pre-loved items.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="#" style="color: #a5d6a7; text-decoration: none;">About Us</a>
+                        <a href="#" style="color: #a5d6a7; text-decoration: none;">Donation Guide</a>
+                        <a href="#" style="color: #a5d6a7; text-decoration: none;">Store Locations</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 20px;">Contact Us</h3>
+                    <p style="margin-bottom: 10px;">Email: info@greenworld.hk</p>
+                    <p style="margin-bottom: 10px;">Phone: +852 1234 5678</p>
+                    <p style="margin-bottom: 10px;">Address: 123 Eco Street, Hong Kong</p>
+                    <div style="margin-top: 20px;">
+                        <p>Business Hours:</p>
+                        <p>Mon-Sat: 10:00 - 19:00</p>
+                        <p>Sun: 11:00 - 17:00</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 20px; margin-bottom: 20px;">Nature Soundscape</h3>
+                    <p style="margin-bottom: 15px;">Relax with our ambient nature sounds</p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <button style="background-color: #2e7d32; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">🐦 Birds</button>
+                        <button style="background-color: #2e7d32; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">💧 Water</button>
+                        <button style="background-color: #2e7d32; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">🌬️ Wind</button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>Volume:</span>
+                        <input type="range" min="0" max="100" value="50" style="width: 100px;">
+                    </div>
+                </div>
+            </div>
+            <!-- team info -->
+            <div style="border-top: 1px solid #2e7d32; padding-top: 30px; text-align: center;">
+                <p style="font-size: 14px; color: #a5d6a7; margin-bottom: 10px;">Team Number: Comp 7780 | Team Name: NPC</p>
+                <p style="font-size: 14px; color: #a5d6a7;">Team Members: Zhou Lu (25428047, Analyst) | Qian JiaHe (25469835, Analyst) | Zhang Jingnan (25454625, PM) | Ren yuexin (25420925, Developer)  | Apom Matthew Bachangdibe (25432540, Developer) | Ibeh Eberechukwu Promise (25438786, Tester)</p>
+                <p style="font-size: 12px; color: #7cb342; margin-top: 20px;">© 2026 Green World. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'white';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(255,255,255,0.8)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            const story = card.querySelector('.eco-story');
+            const closeBtn = story.querySelector('button');
+            
+            card.addEventListener('mouseenter', () => {
+                story.style.transform = 'translateY(0)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                story.style.transform = 'translateY(100%)';
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                story.style.transform = 'translateY(100%)';
+            });
+        });
+
+        
+        const teamAvatars = document.querySelectorAll('.team-avatar');
+        teamAvatars.forEach(avatar => {
+            
+            const details = avatar.parentElement.querySelector('.team-details');
+            
+            avatar.addEventListener('click', () => {
+                avatar.style.transform = 'rotateY(360deg)';
+                setTimeout(() => {
+                    details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                }, 300);
+            });
+        });
+
+        
+        const typewriterText = "Every Item Has a Second Life";
+        let index = 0;
+        const typewriterElement = document.getElementById('typewriter');
+        
+        typewriterElement.textContent = "";
+        
+        function typeWriter() {
+            if (index < typewriterText.length) {
+                typewriterElement.textContent += typewriterText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+        
+        window.addEventListener('load', typeWriter);
+
+        
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.innerText.replace(/,/g, ''));
+                    let count = 0;
+                    const increment = target / 30;
+                    
+                    const updateCount = () => {
+                        if (count < target) {
+                            count += increment;
+                            counter.innerText = Math.ceil(count).toLocaleString();
+                            setTimeout(updateCount, 50);
+                        } else {
+                            counter.innerText = target.toLocaleString();
+                        }
+                    };
+                    
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+                40% { transform: translateY(-30px) translateX(-50%); }
+                60% { transform: translateY(-15px) translateX(-50%); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY;
+            const parallaxLayers = document.querySelectorAll('.parallax-layer');
+            
+            parallaxLayers.forEach((layer, index) => {
+            
+                const speed = 0.2 * (index + 1);
+                layer.style.transform = `translateY(${scrollPosition * speed}px)`;
+            });
+        });
+
+        const aboutBtn = document.getElementById('about-btn');
+        const aboutModalOverlay = document.getElementById('aboutModalOverlay');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        aboutBtn.addEventListener('click', function(e) {
+            e.preventDefault(); 
+            aboutModalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeModal() {
+            aboutModalOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        aboutModalOverlay.addEventListener('click', function(e) {
+            if (e.target === aboutModalOverlay) {
+                closeModal();
+            }
+        });
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && aboutModalOverlay.style.display === 'flex') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

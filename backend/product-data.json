@@ -1,0 +1,156 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Organic Cotton Shirt",
+      "category": "Apparel & Accessories",
+      "sub_category": "Shirts",
+      "condition": "A",
+      "condition_desc": "Like New",
+      "price": 120,
+      "original_price": 300,
+      "currency": "HK$",
+      "water_saved": 500,
+      "carbon_reduced": 3.0,
+      "story": "This organic cotton shirt was donated by a fashion enthusiast who only wore it once. It has passed strict cleanliness and functionality inspections.",
+      "timeline": [
+        "Jan 15, 2026: Donated by a citizen in Hong Kong",
+        "Jan 16, 2026: Professional cleaning and stain removal",
+        "Jan 17, 2026: Zipper and button functionality check",
+        "Jan 18, 2026: Eco-processing and labeling"
+      ],
+      "before_after": {
+        "before": "Minor dust stains",
+        "after": "Fully cleaned and pressed"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Genuine Leather Shoes",
+      "category": "Apparel & Accessories",
+      "sub_category": "Shoes",
+      "condition": "B",
+      "condition_desc": "Good",
+      "price": 240,
+      "original_price": 600,
+      "currency": "HK$",
+      "water_saved": 800,
+      "carbon_reduced": 5.0,
+      "story": "These genuine leather shoes have light signs of use on the sole but are fully functional. Our team has repaired the heel and polished the surface to restore its appearance.",
+      "timeline": [
+        "Jan 10, 2026: Donated by a professional",
+        "Jan 11, 2026: Leather cleaning and conditioning",
+        "Jan 12, 2026: Heel repair and sole inspection",
+        "Jan 13, 2026: Final polishing and quality check"
+      ],
+      "before_after": {
+        "before": "Worn heel and scuffed surface",
+        "after": "Repaired heel and polished surface"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Canvas Backpack",
+      "category": "Apparel & Accessories",
+      "sub_category": "Bags",
+      "condition": "C",
+      "condition_desc": "Fair",
+      "price": 80,
+      "original_price": 200,
+      "currency": "HK$",
+      "water_saved": 400,
+      "carbon_reduced": 2.0,
+      "story": "This canvas backpack shows clear signs of use with minor cosmetic damage on the surface, but its structure is intact and functional. We've reinforced the straps and cleaned the fabric.",
+      "timeline": [
+        "Jan 8, 2026: Donated by a student",
+        "Jan 9, 2026: Deep cleaning of canvas fabric",
+        "Jan 10, 2026: Strap reinforcement and repair",
+        "Jan 11, 2026: Quality inspection and grading"
+      ],
+      "before_after": {
+        "before": "Faded fabric and loose straps",
+        "after": "Cleaned fabric and reinforced straps"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Waterproof Jacket",
+      "category": "Apparel & Accessories",
+      "sub_category": "Jackets",
+      "condition": "A",
+      "condition_desc": "Like New",
+      "price": 180,
+      "original_price": 450,
+      "currency": "HK$",
+      "water_saved": 600,
+      "carbon_reduced": 4.0,
+      "story": "This waterproof jacket is almost new with no visible wear. It was donated by someone who received it as a gift but never used it. The waterproof coating is fully intact.",
+      "timeline": [
+        "Jan 20, 2026: Donated by a young professional",
+        "Jan 21, 2026: Waterproof function test",
+        "Jan 22, 2026: Fabric cleaning and sanitization",
+        "Jan 23, 2026: Final quality verification"
+      ],
+      "before_after": {
+        "before": "New with original tags",
+        "after": "Sanitized and inspected"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Leather Tote Bag",
+      "category": "Apparel & Accessories",
+      "sub_category": "Bags",
+      "condition": "B",
+      "condition_desc": "Good",
+      "price": 210,
+      "original_price": 525,
+      "currency": "HK$",
+      "water_saved": 700,
+      "carbon_reduced": 4.5,
+      "story": "This leather tote bag has minor cosmetic imperfections on the corner but is structurally sound. Our craftsmen have conditioned the leather and replaced the worn lining.",
+      "timeline": [
+        "Jan 12, 2026: Donated by a working mother",
+        "Jan 13, 2026: Leather conditioning and repair",
+        "Jan 14, 2026: Lining replacement and cleaning",
+        "Jan 15, 2026: Quality inspection and grading"
+      ],
+      "before_after": {
+        "before": "Worn lining and corner scuffs",
+        "after": "New lining and conditioned leather"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Sports Jacket",
+      "category": "Apparel & Accessories",
+      "sub_category": "Jackets",
+      "condition": "C",
+      "condition_desc": "Fair",
+      "price": 90,
+      "original_price": 225,
+      "currency": "HK$",
+      "water_saved": 450,
+      "carbon_reduced": 2.5,
+      "story": "This sports jacket shows clear signs of use with some fading on the sleeves, but all zippers and buttons work perfectly. It's been thoroughly cleaned and sanitized.",
+      "timeline": [
+        "Jan 5, 2026: Donated by a fitness enthusiast",
+        "Jan 6, 2026: Deep cleaning and stain removal",
+        "Jan 7, 2026: Zipper and button functionality check",
+        "Jan 8, 2026: Final inspection and labeling"
+      ],
+      "before_after": {
+        "before": "Faded sleeves and sweat stains",
+        "after": "Cleaned and sanitized"
+      }
+    }
+  ],
+  "categories": [
+    "Apparel & Accessories",
+    "Home Goods & Furniture",
+    "Books, Stationery & Media",
+    "Small Appliances & Electronics",
+    "Toys & Baby Items",
+    "Sports & Outdoor Gear"
+  ]
+}
