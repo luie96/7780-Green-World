@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green World - Products & Order</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f5f9f7; color: #2c5a4e; }
+    a { color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .btn { background: #2e7d32; color: #fff; border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn:hover { background: #1b5e20; }
+    .btn.secondary { background: #fff; color: #2e7d32; border: 1px solid #2e7d32; }
+    .btn.secondary:hover { background: #e8f5e9; }
+    header { position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e6efe9; z-index: 10; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+    .nav-links { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-weight: 700; color: #2c5a4e; padding: 6px 10px; border-radius: 10px; }
+    .nav-links a:hover { background: #e8f5e9; }
+
+    main { padding: 26px 0 40px; }
+    .grid { display: grid; grid-template-columns: 1fr 360px; gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid #e6efe9; border-radius: 14px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); }
+    h1 { font-size: 28px; color: #1b5e20; margin-bottom: 10px; }
+    h2 { font-size: 20px; color: #1b5e20; margin-bottom: 10px; }
+    .muted { color: #517a6f; line-height: 1.7; }
+
+    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 720px) { .products { grid-template-columns: 1fr; } }
+    .product { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; padding: 14px; border: 1px solid #e6efe9; border-radius: 14px; background: #fff; }
+    .product img { width: 120px; height: 95px; object-fit: cover; border-radius: 12px; border: 1px solid #e6efe9; }
+    .pill { display: inline-flex; align-items:center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e8f5e9; color: #2e7d32; }
+    .price { font-weight: 900; color: #2e7d32; margin: 6px 0 10px; }
+    .qty { width: 72px; padding: 8px 10px; border: 1px solid #d7e6dd; border-radius: 10px; }
+
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eef5f0; }
+    .cart-item:last-child { border-bottom: 0; }
+    .cart-meta { font-size: 12px; color: #517a6f; margin-top: 3px; }
+    .link-btn { background: none; border: 0; color: #d32f2f; cursor: pointer; font-weight: 800; }
+    .total { display:flex; justify-content: space-between; align-items:center; padding-top: 12px; margin-top: 12px; border-top: 1px solid #eef5f0; font-weight: 900; }
+
+    /* checkout modal */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 9999; }
+    .modal { width: 100%; max-width: 900px; background: #fff; border-radius: 16px; border: 1px solid #e6efe9; overflow: hidden; }
+    .modal-header { display:flex; justify-content: space-between; align-items:center; padding: 14px 16px; background: #f0f7f4; border-bottom: 1px solid #e6efe9; }
+    .modal-body { padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 980px) { .modal-body { grid-template-columns: 1fr; } }
+    .field { display:flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .field label { font-size: 13px; font-weight: 800; color: #1b5e20; }
+    .field input, .field select, .field textarea { padding: 10px 12px; border: 1px solid #d7e6dd; border-radius: 10px; }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .note { font-size: 12px; color: #517a6f; line-height: 1.6; }
+    .status { padding: 10px 12px; border-radius: 12px; background: #f9fcf9; border: 1px dashed #c8e6c9; font-size: 13px; color: #1b5e20; }
+    .paypal-box { border: 1px solid #e6efe9; border-radius: 14px; padding: 14px; background: #fff; }
+    .close { background: none; border: 0; font-size: 22px; cursor: pointer; color: #2c5a4e; }
+
+    footer { background: #1b5e20; color: #fff; padding: 40px 0 26px; margin-top: 30px; }
+    .table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+    .table th, .table td { border-bottom: 1px solid rgba(255,255,255,0.12); padding: 10px 12px; font-size: 13px; text-align: left; }
+    .table th { background: rgba(255,255,255,0.08); }
+    .copyright { text-align: center; margin-top: 18px; font-size: 12px; color: #b7e3bf; }
+  </style>
+</head>
+<body>
+  <!-- Heading + company info (R3) -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/comp7780_home.html" style="text-decoration:none; display:flex; align-items:center; gap:10px; font-weight:900; color:#2e7d32; font-size:22px;">
+          <span aria-hidden="true">🌱</span> Green World
+        </a>
+        <ul class="nav-links">
+          <li><a href="#company">Company Info</a></li>
+          <li><a href="#products">Product Info</a></li>
+          <li><a href="#footer">Footing</a></li>
+        </ul>
+        <button class="btn" id="openCartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div>
+        <div class="card" id="company">
+          <h1>Product Catalog & Order</h1>
+          <p class="muted">
+            Green World (HK, established Jan 1, 2026) sells inspected donated goods at discounted prices.
+            This page lets you place orders (R5) and pay using PayPal (R4). Transactions are stored in MySQL (ITR2) through a Node.js server (ITR1).
+          </p>
+          <div class="note" style="margin-top:10px;">
+            Tips: Add items to cart → Checkout → Create order → PayPal payment → Capture payment → Order marked as PAID.
+          </div>
+        </div>
+
+        <!-- Product information (R3) -->
+        <div class="card" id="products" style="margin-top: 18px;">
+          <h2>Products</h2>
+          <div class="products" id="productsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Cart panel -->
+      <aside class="card" id="cartPanel">
+        <h2>Your Cart</h2>
+        <div id="cartItems" class="muted" style="margin-top: 10px;">Cart is empty.</div>
+        <div class="total">
+          <span>Total</span>
+          <span id="cartTotal">HK$0.00</span>
+        </div>
+        <div style="display:flex; gap:10px; margin-top: 12px; flex-wrap: wrap;">
+          <button class="btn secondary" id="clearCartBtn">Clear</button>
+          <button class="btn" id="checkoutBtn">Checkout & PayPal</button>
+        </div>
+        <div class="note" style="margin-top:10px;">
+          Checkout requires the Node.js server running. If PayPal credentials are not set, the PayPal button will show an error.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Checkout modal -->
+  <div class="overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout dialog">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="font-weight: 900; color:#1b5e20;">Checkout</div>
+        <button class="close" id="checkoutCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="status" id="checkoutStatus">Fill in customer details, then click “Create Order” to generate an order in MySQL.</div>
+          <div style="margin-top: 12px;">
+            <h2 style="font-size:16px; margin-bottom: 8px;">Customer</h2>
+            <div class="field">
+              <label for="custName">Name *</label>
+              <input id="custName" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="custEmail">Email *</label>
+              <input id="custEmail" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="custPhone">Phone</label>
+              <input id="custPhone" type="text" placeholder="+852 ..." />
+            </div>
+            <div class="field">
+              <label for="fulfillment">Fulfillment</label>
+              <select id="fulfillment">
+                <option value="delivery">Delivery</option>
+                <option value="pickup">In-store pickup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custAddress">Address</label>
+              <textarea id="custAddress" placeholder="Delivery address (optional for pickup)"></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap: wrap;">
+              <button class="btn" id="createOrderBtn">Create Order (MySQL)</button>
+              <button class="btn secondary" id="copySummaryBtn">Copy Order Summary</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:16px; margin-bottom: 8px;">PayPal Payment</h2>
+          <div class="paypal-box">
+            <div class="note" id="paypalHint">
+              After an order is created, a PayPal button will appear here.
+            </div>
+            <div id="paypalButtons" style="margin-top: 12px;"></div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <h2 style="font-size:16px; margin-bottom: 8px;">Order Summary</h2>
+            <div class="status" id="orderSummary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footing + student table (R6) -->
+  <footer id="footer">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;">
+        <div>
+          <div style="font-size: 18px; font-weight: 900; margin-bottom: 10px;">Green World</div>
+          <div style="color:#d6f2dc; line-height:1.7; font-size:13px;">
+            Email: info@greenworld.hk<br />
+            Phone: +852 1234 5678<br />
+            Address: 123 Eco Street, Hong Kong
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 18px; font-weight: 900; margin-bottom: 10px;">Students (Table Format)</div>
+          <table class="table" aria-label="Student information table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Zhou Lu</td><td>25428047</td><td>Analyst</td></tr>
+              <tr><td>Qian JiaHe</td><td>25469835</td><td>Analyst</td></tr>
+              <tr><td>Zhang Jingnan</td><td>25454625</td><td>Project Manager</td></tr>
+              <tr><td>Ren yuexin</td><td>25420925</td><td>Developer</td></tr>
+              <tr><td>Apom Matthew Bachangdibe</td><td>25432540</td><td>Developer</td></tr>
+              <tr><td>Ibeh Eberechukwu Promise</td><td>25438786</td><td>Tester</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Green World. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    let PRODUCTS = [];
+
+    const cart = {
+      itemsBySku: new Map(), // sku -> {sku,name,grade,price,img,qty}
+    };
+
+    function moneyHKD(n) {
+      return `HK$${Number(n).toFixed(2)}`;
+    }
+
+    function cartItemsArray() {
+      return Array.from(cart.itemsBySku.values());
+    }
+
+    function cartCount() {
+      return cartItemsArray().reduce((sum, it) => sum + it.qty, 0);
+    }
+
+    function cartTotal() {
+      return cartItemsArray().reduce((sum, it) => sum + it.price * it.qty, 0);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!Array.isArray(PRODUCTS) || PRODUCTS.length === 0) {
+        grid.innerHTML = '<div class="muted">No products found.</div>';
+        return;
+      }
+
+      grid.innerHTML = PRODUCTS.map(p => {
+        return `
+          <div class="product">
+            <img src="${p.img}" alt="${p.name}">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div style="font-weight:900;">${p.name}</div>
+                <span class="pill">Grade ${p.grade}</span>
+              </div>
+              <div class="price">${moneyHKD(p.price)}</div>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <label style="font-size:12px; font-weight:800; color:#1b5e20;">Qty</label>
+                <input class="qty" type="number" min="1" max="99" value="1" id="qty_${p.sku}">
+                <button class="btn" data-add="${p.sku}">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sku = btn.getAttribute('data-add');
+          const p = PRODUCTS.find(x => x.sku === sku);
+          if (!p) return;
+          const qtyInput = document.getElementById(`qty_${sku}`);
+          const qty = Math.max(1, Math.min(99, Number(qtyInput.value || 1)));
+          addToCart(p, qty);
+        });
+      });
+    }
+
+    async function loadProductsFromMySql() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '<div class="muted">Loading products from MySQL...</div>';
+
+      const res = await fetch('/api/products');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || 'Failed to load products');
+
+      const products = Array.isArray(json.products) ? json.products : [];
+      PRODUCTS = products.map(p => ({
+        sku: String(p.sku),
+        name: String(p.name),
+        grade: String(p.grade),
+        price: Number(p.price),
+        img: String(p.img)
+      }));
+
+      renderProducts();
+    }
+
+    function addToCart(product, qty) {
+      const existing = cart.itemsBySku.get(product.sku);
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + qty);
+      } else {
+        cart.itemsBySku.set(product.sku, { ...product, qty });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(sku) {
+      cart.itemsBySku.delete(sku);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart.itemsBySku.clear();
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById('cartCount').textContent = String(cartCount());
+      document.getElementById('cartTotal').textContent = moneyHKD(cartTotal());
+
+      const items = cartItemsArray();
+      const container = document.getElementById('cartItems');
+      if (items.length === 0) {
+        container.textContent = 'Cart is empty.';
+        return;
+      }
+      container.innerHTML = items.map(it => {
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:900;">${it.name} <span class="pill" style="margin-left:6px;">Grade ${it.grade}</span></div>
+              <div class="cart-meta">${moneyHKD(it.price)} × ${it.qty} = ${moneyHKD(it.price * it.qty)}</div>
+            </div>
+            <button class="link-btn" data-remove="${it.sku}">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => removeFromCart(btn.getAttribute('data-remove')));
+      });
+    }
+
+    function buildOrderSummaryText() {
+      const items = cartItemsArray();
+      if (items.length === 0) return 'Cart is empty.';
+      const lines = items.map(it => `- ${it.name} (Grade ${it.grade})  ${moneyHKD(it.price)} × ${it.qty} = ${moneyHKD(it.price * it.qty)}`);
+      lines.push(`Total: ${moneyHKD(cartTotal())}`);
+      return lines.join('\n');
+    }
+
+    async function loadPayPalSdk(clientId, currency) {
+      if (!clientId) throw new Error('PayPal client id missing. Set PAYPAL_CLIENT_ID in .env');
+      if (window.paypal) return;
+
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency || 'HKD')}`;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load PayPal SDK script'));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function createOrderInMySql(customer, items) {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer, items })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || 'Create order failed');
+      return json; // {orderId,totalAmount}
+    }
+
+    async function apiCreatePayPalOrder(orderId) {
+      const res = await fetch('/api/paypal/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || 'PayPal create-order failed');
+      return json.paypalOrderId;
+    }
+
+    async function apiCapturePayPalOrder(paypalOrderId) {
+      const res = await fetch('/api/paypal/capture-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paypalOrderId })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.message || 'PayPal capture failed');
+      return json;
+    }
+
+    const overlay = document.getElementById('checkoutOverlay');
+    const statusBox = document.getElementById('checkoutStatus');
+    const summaryBox = document.getElementById('orderSummary');
+    const paypalHint = document.getElementById('paypalHint');
+    const paypalButtonsDiv = document.getElementById('paypalButtons');
+
+    let createdOrder = null; // {orderId,totalAmount,currency}
+
+    function openCheckout() {
+      if (cartItemsArray().length === 0) {
+        alert('Cart is empty.');
+        return;
+      }
+      createdOrder = null;
+      paypalButtonsDiv.innerHTML = '';
+      paypalHint.textContent = 'After an order is created, a PayPal button will appear here.';
+      summaryBox.textContent = buildOrderSummaryText();
+      statusBox.textContent = 'Fill in customer details, then click “Create Order” to generate an order in MySQL.';
+      overlay.style.display = 'flex';
+    }
+
+    function closeCheckout() {
+      overlay.style.display = 'none';
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      document.getElementById('cartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('checkoutCloseBtn').addEventListener('click', closeCheckout);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCheckout(); });
+    document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildOrderSummaryText());
+        statusBox.textContent = 'Order summary copied.';
+      } catch {
+        statusBox.textContent = 'Copy failed (browser permission).';
+      }
+    });
+
+    document.getElementById('createOrderBtn').addEventListener('click', async () => {
+      try {
+        statusBox.textContent = 'Creating order...';
+        const customer = {
+          name: document.getElementById('custName').value.trim(),
+          email: document.getElementById('custEmail').value.trim(),
+          phone: document.getElementById('custPhone').value.trim(),
+          address: document.getElementById('custAddress').value.trim(),
+          fulfillment: document.getElementById('fulfillment').value
+        };
+        const items = cartItemsArray().map(it => ({
+          name: it.name,
+          grade: it.grade,
+          price: it.price,
+          qty: it.qty
+        }));
+
+        if (!customer.name || !customer.email) {
+          throw new Error('Name and Email are required.');
+        }
+
+        const orderRes = await createOrderInMySql(customer, items);
+        createdOrder = orderRes;
+        statusBox.textContent = `Order created in MySQL. orderId=${orderRes.orderId}, total=${moneyHKD(orderRes.totalAmount)}. Now complete PayPal payment.`;
+
+        const configRes = await fetch('/api/config');
+        const cfg = await configRes.json();
+        await loadPayPalSdk(cfg.paypalClientId, cfg.currency);
+
+        paypalHint.textContent = 'Pay with PayPal (Sandbox or Live depending on server PAYPAL_BASE_URL).';
+        paypalButtonsDiv.innerHTML = '';
+
+        window.paypal.Buttons({
+          createOrder: async () => {
+            const paypalOrderId = await apiCreatePayPalOrder(createdOrder.orderId);
+            return paypalOrderId;
+          },
+          onApprove: async (data) => {
+            statusBox.textContent = 'Capturing PayPal payment...';
+            await apiCapturePayPalOrder(data.orderID);
+            statusBox.textContent = 'Payment success. Order marked as PAID.';
+            clearCart();
+          },
+          onError: (err) => {
+            statusBox.textContent = `PayPal error: ${err && err.message ? err.message : String(err)}`;
+          }
+        }).render('#paypalButtons');
+
+      } catch (e) {
+        statusBox.textContent = `Error: ${e.message}`;
+      }
+    });
+
+    loadProductsFromMySql().catch((e) => {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = `<div class="muted">Failed to load products: ${e.message}</div>`;
+    });
+    renderCart();
+  </script>
+</body>
+</html>
+

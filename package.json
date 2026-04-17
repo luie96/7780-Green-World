@@ -1,0 +1,17 @@
+{
+  "name": "greenworld-eshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Green World E-shop (COMP7780) Node.js + MySQL + PayPal demo",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.3"
+  }
+}
+
